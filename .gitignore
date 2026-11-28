@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.tsbuildinfo
+*.local
+.env*
+!.env.example
+.qa/
+coverage/
+supabase/.temp/
+*.log
