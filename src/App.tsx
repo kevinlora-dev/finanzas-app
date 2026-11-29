@@ -58,6 +58,7 @@ import {
   Empty,
   GoalForm,
   Login,
+  LegalLinks,
   Michi,
   Modal,
   Progress,
@@ -1688,6 +1689,7 @@ export default function App({ session }: { session?: Session }) {
             <span>
               Hecho para Sandra, con cariño <Heart size={12} />
             </span>
+            <LegalLinks />
           </footer>
         </main>
       </div>

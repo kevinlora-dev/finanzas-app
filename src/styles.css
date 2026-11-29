@@ -4029,3 +4029,19 @@ legend {
     margin-left: auto;
   }
 }
+.legal-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 12px;
+  margin-top: 12px;
+}
+.legal-links a {
+  color: #75638f;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.app-footer .legal-links {
+  margin-top: 0;
+}

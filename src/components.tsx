@@ -232,9 +232,25 @@ export function Login({
             : 'Modo local: tu información solo se guarda en este navegador.'}
           <br />
           Un rincón personal, sin conexión a tus cuentas bancarias.
+          <br />
+          Organiza tus ingresos, gastos, presupuestos y metas.
         </p>
+        <LegalLinks />
       </div>
     </main>
+  );
+}
+
+export function LegalLinks() {
+  return (
+    <nav className="legal-links" aria-label="Información de la aplicación">
+      <a href="./privacy.html" target="_blank" rel="noopener noreferrer">
+        Privacidad
+      </a>
+      <a href="./terms.html" target="_blank" rel="noopener noreferrer">
+        Condiciones de uso
+      </a>
+    </nav>
   );
 }
 
