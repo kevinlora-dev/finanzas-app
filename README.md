@@ -27,7 +27,11 @@ La moneda inicial es **PEN (soles peruanos)**. Los montos se almacenan en cénti
 
 ## Configurar Google y Supabase
 
-El proyecto destinado a esta app es **michi-finanzas**, referencia `jiiyijumsjasplvsedhp`. La base de datos y su migración ya están preparadas. **El acceso no estará operativo hasta configurar el proveedor Google y las direcciones de retorno.**
+El proyecto de Supabase es **michi-finanzas**, referencia `jiiyijumsjasplvsedhp`. El proveedor Google y las direcciones de retorno están configurados. El cliente OAuth pertenece al proyecto de Google Cloud **Michi Finanzas** (`rational-photon-516103-e4`) y su audiencia está **en producción**, con permisos básicos de identidad.
+
+El 29 de noviembre de 2026 se verificó el acceso con Google desde la web publicada, el guardado de un movimiento ficticio de S/ 0,01, su lectura desde otra pestaña y tras recargar, y su eliminación sincronizada. El registro de prueba se eliminó al terminar. La comprobación utilizó dos pestañas del mismo navegador, no dispositivos físicos distintos.
+
+Estas instrucciones permiten revisar o recrear la configuración:
 
 1. En [Google Auth Platform](https://console.cloud.google.com/auth/overview), crea o selecciona un proyecto. Configura la audiencia y el nombre de la app. Usa solamente los permisos de identidad: `openid`, correo y perfil. Si usas modo de prueba, incluye las cuentas que lo probarán entre los usuarios permitidos.
 2. Crea un cliente OAuth de tipo **Aplicación web**. Configura estos valores:
@@ -42,6 +46,8 @@ El proyecto destinado a esta app es **michi-finanzas**, referencia `jiiyijumsjas
 5. Prueba el ingreso desde el sitio publicado y desde un segundo navegador con la misma cuenta. Crea un movimiento de prueba, confirma que aparece en ambos y elimínalo al terminar.
 
 Guía oficial: [configurar el acceso con Google](https://supabase.com/docs/guides/auth/social-sign-in/auth-google).
+
+La pantalla de consentimiento incluye enlaces públicos a [Privacidad](https://kevinlora-dev.github.io/finanzas-app/privacy.html) y [Condiciones de uso](https://kevinlora-dev.github.io/finanzas-app/terms.html), también disponibles desde la bienvenida y el pie de la app.
 
 Para usar un proyecto Supabase nuevo, aplica los archivos de `supabase/migrations/` en orden de nombre desde el SQL Editor. No repitas migraciones que ya estén aplicadas. Actualiza la URL y la clave pública del build y configura el callback de ese nuevo proyecto.
 
@@ -75,7 +81,7 @@ Los datos locales dependen del origen de la página: los de `localhost` no apare
 1. Sube el proyecto a `main` de `kevinlora-dev/finanzas-app`.
 2. En **Settings → Pages → Build and deployment → Source**, selecciona **GitHub Actions**.
 3. Ejecuta **Actions → Publicar Michi Finanzas → Run workflow**, si no empezó automáticamente.
-4. Comprueba que `build` y `deploy` terminen correctamente. La dirección de publicación prevista es [Michi Finanzas](https://kevinlora-dev.github.io/finanzas-app/); el enlace definitivo lo informa el trabajo `deploy`.
+4. Comprueba que `build` y `deploy` terminen correctamente. La app está publicada en [Michi Finanzas](https://kevinlora-dev.github.io/finanzas-app/); cada cambio en `main` ejecuta las pruebas y actualiza la publicación.
 
 El workflow contiene la URL de Supabase y su clave pública publishable. Esta clave está diseñada para el navegador; las reglas de acceso de la base de datos son las que protegen los registros. Nunca sustituyas esa clave por una `service_role` o `sb_secret_*`.
 

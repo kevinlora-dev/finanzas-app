@@ -551,6 +551,11 @@ legend {
   display: flex;
   flex-direction: column;
   z-index: 40;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+.sidebar > * {
+  flex-shrink: 0;
 }
 .sidebar .brand {
   padding-left: 10px;
@@ -3911,9 +3916,6 @@ legend {
   font-size: 0.875rem;
 }
 @media (max-width: 600px) {
-  .sidebar {
-    overflow-y: auto;
-  }
   .sidebar-profile {
     padding-bottom: 22px;
   }
