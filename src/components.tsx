@@ -14,8 +14,6 @@ import {
   PawPrint,
   Shapes,
   TrendingUp,
-  Eye,
-  EyeOff,
   LockKeyhole,
   Sparkles,
 } from 'lucide-react';
@@ -77,15 +75,13 @@ export function Login({
   onLogin: () => void;
   cloud?: { pending: boolean; error: string | null; onSignIn: () => Promise<void> };
 }) {
-  const [show, setShow] = useState(false);
-  const [error, setError] = useState('');
   return (
     <main className="login-page">
       <div className="login-story">
         <Brand />
         <div className="login-story-content">
           <span className="eyebrow">
-            <Sparkles size={15} /> UN REGALO HECHO PARA TI
+            <Sparkles size={15} /> FINANZAS PERSONALES
           </span>
           <h1>
             Pequeños pasos.
@@ -102,9 +98,9 @@ export function Login({
             <span className="float-chip chip-one">
               <PawPrint size={16} /> A tu ritmo
             </span>
-            <Michi variant="gift" />
+            <Michi variant="wallet" />
             <span className="float-chip chip-two">
-              <Heart size={16} /> Con mucho cariño
+              <Heart size={16} /> Sin presiones
             </span>
           </div>
           <div className="story-note">
@@ -114,24 +110,21 @@ export function Login({
           </div>
         </div>
         <span className="login-foot">
-          HECHO CON CARIÑO POR KEVIN LORA <Heart size={12} />
+          CREADO POR KEVIN LORA <Heart size={12} />
         </span>
       </div>
       <div className="login-form-side">
-        <div className="birthday-pill">
-          27 de noviembre <span>·</span> Un día muy especial 🎂
-        </div>
         <div className="login-form-wrap">
           <div className="small-cat">
             <Cat size={30} strokeWidth={1.6} />
           </div>
-          <span className="eyebrow">TU NUEVO RINCONCITO</span>
+          <span className="eyebrow">TU ESPACIO FINANCIERO</span>
           <h2>
-            Hola, Sandra <span className="wave">✧</span>
+            ¡Qué gusto verte! <span className="wave">✧</span>
           </h2>
           <p>
-            Esto está pensado para ti. Para que tus sueños
-            <br className="desktop-br" /> tengan un lugar donde empezar.
+            Lleva el control de tus ingresos y gastos, organiza tu presupuesto y sigue tus metas de
+            ahorro.
           </p>
           {cloud ? (
             <div className="google-login">
@@ -158,82 +151,17 @@ export function Login({
               </span>
             </div>
           ) : (
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                const f = new FormData(e.currentTarget);
-                if (
-                  String(f.get('username')).trim().toLowerCase() === 'sandra' &&
-                  f.get('password') === '2711'
-                )
-                  onLogin();
-                else setError('Revisa tu nombre y tu clave. Pista: tu cumpleaños, en 4 números.');
-              }}
-            >
-              <label>
-                Tu nombre
-                <input
-                  name="username"
-                  autoComplete="username"
-                  placeholder="Escribe tu nombre"
-                  required
-                  maxLength={50}
-                  onChange={() => setError('')}
-                />
-              </label>
-              <label>
-                Tu clave especial
-                <div className="password-field">
-                  <input
-                    name="password"
-                    type={show ? 'text' : 'password'}
-                    autoComplete="current-password"
-                    placeholder="Un día que vale la pena celebrar"
-                    required
-                    maxLength={30}
-                    onChange={() => setError('')}
-                  />
-                  <button
-                    type="button"
-                    className="icon-button"
-                    aria-label={show ? 'Ocultar clave' : 'Mostrar clave'}
-                    onClick={() => setShow(!show)}
-                  >
-                    {show ? <EyeOff size={19} /> : <Eye size={19} />}
-                  </button>
-                </div>
-              </label>
-              {error && (
-                <p className="form-error" role="alert">
-                  {error}
-                </p>
-              )}
-              <button className="button primary login-submit" type="submit">
-                Entrar a mi espacio <PawPrint size={18} />
-              </button>
-              <span className="login-hint">
-                <LockKeyhole size={13} /> Pista: tu día + tu mes de cumpleaños
-              </span>
-            </form>
+            <button className="button primary login-submit" type="button" onClick={onLogin}>
+              Abrir espacio local <PawPrint size={18} />
+            </button>
           )}
-          <div className="dedication">
-            <span>PARA SANDRA BENAVIDES</span>
-            <p>
-              Por una nueva vuelta al sol llena de cosas bonitas.
-              <br />
-              Feliz cumpleaños, amiga. 💜
-            </p>
-            <span className="signature">— Kevin</span>
-          </div>
         </div>
         <p className="local-note">
           {cloud
             ? 'Entra con la misma cuenta de Google en todos tus dispositivos.'
-            : 'Modo local: tu información solo se guarda en este navegador.'}
+            : 'Este espacio se guarda solo en este navegador y cualquier persona que lo use podrá abrirlo.'}
           <br />
-          Un rincón personal, sin conexión a tus cuentas bancarias.
-          <br />
-          Organiza tus ingresos, gastos, presupuestos y metas.
+          Registra tus movimientos sin conectar tus cuentas bancarias.
         </p>
         <LegalLinks />
       </div>

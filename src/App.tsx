@@ -45,6 +45,7 @@ import {
   Trash2,
   TrendingUp,
   Upload,
+  UserRound,
   Wallet,
   X,
   CircleAlert,
@@ -107,7 +108,6 @@ type Dialog =
   | { type: 'contribution'; goal: Goal }
   | { type: 'budget'; category: Category }
   | { type: 'confirm'; title: string; text: string; action: () => void; label?: string }
-  | { type: 'gift' }
   | { type: 'help' }
   | null;
 const nav = [
@@ -142,7 +142,7 @@ const pageCopy: Record<Page, { title: string; subtitle: string }> = {
 };
 function getSession() {
   try {
-    return sessionStorage.getItem('michi-session') === 'sandra';
+    return sessionStorage.getItem('michi-session') === 'local';
   } catch {
     return false;
   }
@@ -512,7 +512,7 @@ export default function App({ session }: { session?: Session }) {
         onLogin={() => {
           setLoggedIn(true);
           try {
-            sessionStorage.setItem('michi-session', 'sandra');
+            sessionStorage.setItem('michi-session', 'local');
           } catch {
             /* Session remains in memory. */
           }
@@ -563,7 +563,7 @@ export default function App({ session }: { session?: Session }) {
         <div className="sidebar-bottom">
           <div className="sidebar-cat-card">
             <Michi variant="sleep" />
-            <p>Vas bien, Sandra.</p>
+            <p>¡Vas bien!</p>
             <span>
               Un pasito a la vez también
               <br />
@@ -583,10 +583,12 @@ export default function App({ session }: { session?: Session }) {
             Un poquito de ayuda
           </button>
           <div className="sidebar-profile">
-            <span className="avatar">S</span>
+            <span className="avatar">
+              <UserRound size={19} aria-hidden="true" />
+            </span>
             <div>
-              <strong>Sandra Benavides</strong>
-              <span>Este espacio es para ti ♡</span>
+              <strong>{session ? 'Mi cuenta' : 'Espacio local'}</strong>
+              <span>{session ? 'Con Google' : 'Este navegador'}</span>
             </div>
             <button
               className="icon-button"
@@ -640,7 +642,9 @@ export default function App({ session }: { session?: Session }) {
               <Bell size={19} />
               {pending.length > 0 && <span className="notification-dot" />}
             </button>
-            <span className="avatar small">S</span>
+            <span className="avatar small">
+              <UserRound size={17} aria-hidden="true" />
+            </span>
           </div>
         </header>
         <main className="main-content" id="main-content" ref={mainRef}>
@@ -703,7 +707,7 @@ export default function App({ session }: { session?: Session }) {
               <h1>
                 {page === 'dashboard' ? (
                   <>
-                    Hola, Sandra <span className="greeting-star">✧</span>
+                    Mi resumen <span className="greeting-star">✧</span>
                   </>
                 ) : (
                   nav.find((n) => n.id === page)?.label || 'Ajustes'
@@ -784,8 +788,8 @@ export default function App({ session }: { session?: Session }) {
                     <span>Haz espacio para tus sueños.</span>
                   </h2>
                   <p>Sin prisas, sin culpas. Un pequeño paso cada día.</p>
-                  <button className="text-button" onClick={() => setDialog({ type: 'gift' })}>
-                    Un mensajito para ti <Heart size={15} />
+                  <button className="text-button" onClick={() => setDialog({ type: 'help' })}>
+                    Cómo empezar <CircleHelp size={15} />
                   </button>
                 </div>
                 <div className="banner-art">
@@ -1463,7 +1467,7 @@ export default function App({ session }: { session?: Session }) {
                       : 'Un viaje, tu tranquilidad o un gustito especial. Tú eliges.'}
                   </p>
                 </div>
-                <Michi variant="gift" />
+                <Michi variant="wallet" />
               </div>
               {active.goals.length ? (
                 <div className="goals-grid">{active.goals.map((g) => goalCard(g))}</div>
@@ -1492,10 +1496,16 @@ export default function App({ session }: { session?: Session }) {
               <section className="panel settings-panel">
                 <PanelHeading title="A tu manera" subtitle="Los detalles de tu rincón" />
                 <div className="profile-card">
-                  <span className="avatar large">S</span>
+                  <span className="avatar large">
+                    <UserRound size={25} aria-hidden="true" />
+                  </span>
                   <div>
-                    <h3>Sandra Benavides</h3>
-                    <p>Un nuevo año. Un montón de posibilidades. 💜</p>
+                    <h3>{session ? 'Mi cuenta' : 'Espacio local'}</h3>
+                    <p>
+                      {session
+                        ? session.user.email || 'Cuenta de Google'
+                        : 'Solo en este navegador'}
+                    </p>
                   </div>
                 </div>
                 <label className="settings-currency">
@@ -1524,7 +1534,7 @@ export default function App({ session }: { session?: Session }) {
                     <h3>{session ? 'Tus datos te acompañan' : 'Tus datos viven aquí'}</h3>
                     <p>
                       {session
-                        ? `Estás usando ${session.user.email || 'tu cuenta de Google'}. Entra con esta misma cuenta desde tu laptop, celular o tablet. Tus registros se guardan en la nube y se actualizan al volver a la página y cada 15 segundos mientras la usas. Necesitas internet para guardar.`
+                        ? 'Entra con la misma cuenta de Google desde tu laptop, celular o tablet. Tus registros se guardan en la nube y se actualizan al volver a la página y cada 15 segundos mientras la usas. Necesitas internet para guardar.'
                         : 'Se guardan en este navegador y dispositivo. No se envían a GitHub ni se sincronizan entre equipos. Si borras los datos del navegador, también se borrarán tus registros.'}
                     </p>
                   </div>
@@ -1532,11 +1542,11 @@ export default function App({ session }: { session?: Session }) {
                 <div className="settings-info">
                   <Cat size={22} />
                   <div>
-                    <h3>Una entrada hecha para ti</h3>
+                    <h3>Acceso y privacidad</h3>
                     <p>
                       {session
                         ? 'Google comprueba tu identidad. Tus registros solo están disponibles para tu cuenta. Cerrar sesión en este equipo no cierra la sesión de tus otros dispositivos.'
-                        : 'El acceso con nombre y cumpleaños es una bienvenida personalizada. No cifra tus datos ni sustituye una cuenta privada. Úsalo en un dispositivo de confianza.'}
+                        : 'Cualquier persona que use este perfil del navegador puede abrir el espacio local. Úsalo solo en un dispositivo de confianza.'}
                     </p>
                   </div>
                 </div>
@@ -1668,17 +1678,6 @@ export default function App({ session }: { session?: Session }) {
                   </button>
                 </section>
               </div>
-              <div className="made-with-love">
-                <Heart size={17} />
-                <p>
-                  Hecho para ti, Sandra. Con cariño, Kevin.
-                  <br />
-                  <span>Que este sea el comienzo de muchas cosas bonitas. · 27.11</span>
-                </p>
-                <button className="text-button" onClick={() => setDialog({ type: 'gift' })}>
-                  Leer mi dedicatoria
-                </button>
-              </div>
             </div>
           )}
 
@@ -1687,7 +1686,7 @@ export default function App({ session }: { session?: Session }) {
               Un pasito a la vez. <PawPrint size={12} />
             </span>
             <span>
-              Hecho para Sandra, con cariño <Heart size={12} />
+              Michi Finanzas <Heart size={12} />
             </span>
             <LegalLinks />
           </footer>
@@ -1725,9 +1724,7 @@ export default function App({ session }: { session?: Session }) {
                       ? 'Un plan para esta categoría'
                       : dialog.type === 'confirm'
                         ? dialog.title
-                        : dialog.type === 'gift'
-                          ? 'Para ti, Sandra ♡'
-                          : 'Tu espacio, paso a paso'
+                        : 'Tu espacio, paso a paso'
           }
           subtitle={
             dialog.type === 'transaction'
@@ -1852,34 +1849,6 @@ export default function App({ session }: { session?: Session }) {
                 </button>
               </div>
             </>
-          )}
-          {dialog.type === 'gift' && (
-            <div className="gift-message">
-              <Michi variant="gift" />
-              <span className="eyebrow">FELIZ CUMPLEAÑOS · 27 DE NOVIEMBRE</span>
-              <h3>
-                Por todos los sueños
-                <br />
-                que todavía te esperan.
-              </h3>
-              <p>
-                Sandra, este pequeño rincón es un regalo para acompañarte en tus planes, en tus
-                nuevos comienzos y en esas cosas bonitas que quieres construir.
-              </p>
-              <p>
-                Ojalá te ayude a vivir con un poquito más de tranquilidad, a celebrar cada logro y a
-                recordar que los pasos pequeños también te llevan lejos.
-              </p>
-              <p>
-                Que nunca te falten motivos para sonreír,
-                <br />
-                buenas amistades y un michi cerca. 💜
-              </p>
-              <span className="signature">Con cariño, tu amigo Kevin.</span>
-              <button className="button primary" onClick={() => setDialog(null)}>
-                A seguir soñando <Sparkles size={17} />
-              </button>
-            </div>
           )}
           {dialog.type === 'help' && (
             <div className="help-content">

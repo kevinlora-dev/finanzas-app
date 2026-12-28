@@ -1,10 +1,10 @@
 # Michi Finanzas 💜
 
-Un rincón de finanzas personales para Sandra Benavides, hecho con cariño por Kevin Lora para su cumpleaños del **27 de noviembre**. React, TypeScript, Vite, Recharts y dos gatitos originales en SVG: atigrado crema y negro de ojos verdes. Diseño adaptable a celular, tipografías locales y animaciones que respetan la preferencia de movimiento reducido.
+Michi Finanzas te ayuda a registrar ingresos y gastos, organizar tu presupuesto y seguir tus metas de ahorro. La aplicación usa React, TypeScript, Vite y Recharts. Incluye dos gatitos animados en SVG, un diseño adaptable a celular y tipografías locales. Las animaciones respetan la preferencia de movimiento reducido.
 
 ## Tu cuenta en todos tus dispositivos
 
-La versión con Supabase usa **Continuar con Google**. Entrando con la **misma cuenta de Google** desde laptop, celular y tablet se accede a los mismos movimientos, gastos fijos, presupuestos y metas. Cada cuenta tiene sus propios datos; las cuentas de Kevin y Sandra no comparten registros.
+La versión publicada usa **Continuar con Google**. Al entrar con la **misma cuenta de Google** desde laptop, celular y tablet verás tus movimientos, gastos fijos, presupuestos y metas. Cada cuenta tiene sus propios registros.
 
 Los cambios se confirman después de guardarse en Supabase. La app consulta novedades al volver a la pestaña, al recuperar conexión y cada 15 segundos mientras está visible. Puedes usar **Actualizar** para consultarlas antes. Hace falta internet para guardar; no hay una cola de cambios sin conexión. Si falla un guardado, el formulario permanece abierto.
 
@@ -21,7 +21,7 @@ La web y su código son públicos. Los datos financieros están en la base de da
 - Crear metas y registrar ahorros ya apartados. **Las metas no son transferencias ni descuentos del balance.**
 - Descargar y restaurar copias JSON, con validación y confirmación antes de reemplazar datos.
 - Explorar un ejemplo ficticio que no se guarda en la cuenta y se descarta al salir o recargar.
-- Leer una dedicatoria de cumpleaños en tono de amistad.
+- Consultar la guía **Cómo empezar** desde el resumen.
 
 La moneda inicial es **PEN (soles peruanos)**. Los montos se almacenan en céntimos enteros. Se acepta punto o coma decimal, sin separadores de miles. Cambiar la moneda cambia la etiqueta, sin convertir importes. El balance mensual no arrastra saldos anteriores.
 
@@ -68,7 +68,7 @@ npm run build
 npm run preview
 ```
 
-Sin ambas variables, se habilita el modo local original: usuario **Sandra**, clave **2711**. Es una bienvenida de cumpleaños, no autenticación privada. Sus datos viven solamente en ese navegador. Una configuración parcial muestra un error y no cambia silenciosamente al modo local.
+Si no defines ninguna de las dos variables, **Abrir espacio local** permite usar la aplicación sin cuenta. Los datos se guardan en el perfil del navegador y quedan disponibles para quien lo use. Una configuración parcial muestra un error y no cambia silenciosamente al modo local.
 
 ## Datos de la versión anterior
 
@@ -90,7 +90,7 @@ El build usa rutas relativas para el subdirectorio de Pages. La navegación inte
 ## Verificación y estructura
 
 - `src/App.tsx`, `src/components.tsx`, `src/styles.css`: pantallas y formularios.
-- `src/Michi.tsx`: ambos gatitos, con variantes de regalo, finanzas y descanso.
+- `src/Michi.tsx`: ambos gatitos, con variantes de billetera, moneda y descanso.
 - `src/model.ts`, `src/model.test.ts`: cálculos, importaciones, validación, CSV y almacenamiento local.
 - `src/CloudGate.tsx`, `src/cloud.ts`: sesión Google y acceso a Supabase.
 - `src/useCloudStore.ts`, `src/sync.ts`, `src/sync.test.ts`: sincronización, reintentos y conflictos.

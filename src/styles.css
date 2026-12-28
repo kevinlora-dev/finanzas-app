@@ -417,25 +417,11 @@ legend {
   padding: 35px 50px 25px;
   min-height: 100dvh;
 }
-.birthday-pill {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: #faf8fc;
-  color: #a18caf;
-  padding: 8px 14px;
-  border: 1px solid #f1eaf5;
-  border-radius: 24px;
-  font-size: 0.6875rem;
-  margin-bottom: 28px;
-}
-.birthday-pill span {
-  color: #c4b6cf;
-}
 .login-form-wrap {
   width: 100%;
   max-width: 360px;
   margin: auto;
+  container-type: inline-size;
 }
 .small-cat {
   color: #9b82bd;
@@ -452,7 +438,7 @@ legend {
   letter-spacing: 1.8px;
 }
 .login-form-wrap h2 {
-  font-size: 2.5rem;
+  font-size: min(2.5rem, 11cqi);
   font-weight: 600;
   margin: 10px 0 12px;
   letter-spacing: -1.5px;
@@ -467,33 +453,8 @@ legend {
   color: #98909f;
   line-height: 1.85;
 }
-.login-form-wrap form {
-  margin-top: 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 21px;
-}
-.login-form-wrap label {
-  font-size: 0.8125rem;
-  color: #696074;
-}
-.login-form-wrap input {
-  font-size: 0.8125rem;
-  min-height: 49px;
-}
-.password-field {
-  position: relative;
-}
-.password-field input {
-  padding-right: 45px;
-}
-.password-field button {
-  position: absolute;
-  right: 7px;
-  top: 7px;
-}
 .login-submit {
-  margin-top: 5px;
+  margin-top: 32px;
   width: 100%;
   min-height: 49px;
   font-size: 0.875rem;
@@ -507,28 +468,6 @@ legend {
   color: #aaa1b2;
   font-size: 0.6875rem;
   margin-top: -7px;
-}
-.dedication {
-  border-top: 1px solid #eee9f3;
-  margin-top: 32px;
-  padding-top: 24px;
-}
-.dedication > span:first-child {
-  font-size: 0.5625rem;
-  color: #ac9ab8;
-  letter-spacing: 1.7px;
-}
-.dedication p {
-  font-size: 0.8125rem;
-  color: #9b8da5;
-  line-height: 1.8;
-  margin: 10px 0;
-}
-.signature {
-  font-family: Georgia, serif;
-  font-style: italic;
-  font-size: 1rem;
-  color: #a18bb1;
 }
 .local-note {
   text-align: center;
@@ -1996,6 +1935,7 @@ legend {
   color: #9774ab;
 }
 .profile-card p {
+  overflow-wrap: anywhere;
   font-size: 0.6875rem;
   color: #bb9dcc;
   margin-top: 5px;
@@ -2076,22 +2016,6 @@ legend {
 }
 .reset-panel .text-button {
   font-size: 0.75rem;
-}
-.made-with-love {
-  grid-column: 1/-1;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 20px;
-  color: #b89cc8;
-}
-.made-with-love p {
-  font-size: 0.8125rem;
-  flex: 1;
-}
-.made-with-love p > span {
-  font-size: 0.6875rem;
-  color: #c6afd3;
 }
 .recovery-button {
   margin-top: 20px;
@@ -2233,40 +2157,6 @@ legend {
   color: #9d83b0;
   line-height: 1.8;
   margin-bottom: 25px;
-}
-.gift-message {
-  text-align: center;
-  padding: 0 13px 8px;
-}
-.gift-message > .michi-illustration {
-  display: block;
-  width: 215px;
-  margin: -15px auto 15px;
-}
-.gift-message > .eyebrow {
-  font-size: 0.5625rem;
-}
-.gift-message h3 {
-  font-size: 1.5rem;
-  font-weight: 600;
-  line-height: 1.45;
-  color: #9872ae;
-  margin: 17px 0;
-}
-.gift-message p {
-  font-size: 0.8125rem;
-  color: #b190c3;
-  line-height: 1.9;
-  margin: 15px 0;
-}
-.gift-message .signature {
-  display: block;
-  margin: 24px 0;
-  color: #ad86c1;
-}
-.gift-message .button {
-  margin-top: 7px;
-  width: 100%;
 }
 .help-content {
   display: flex;
@@ -2475,7 +2365,6 @@ legend {
   color: #9d81ae;
 }
 .confirm-text,
-.gift-message p,
 .help-item p,
 .inline-tip {
   color: #92749f;
@@ -2492,8 +2381,7 @@ legend {
   font-size: 0.75rem;
   color: #9d8eaa;
 }
-.login-form-wrap > p,
-.dedication p {
+.login-form-wrap > p {
   color: #8e7e9a;
 }
 .local-note {
@@ -2502,9 +2390,6 @@ legend {
 }
 .login-story-content .eyebrow {
   font-size: 0.6875rem;
-}
-.birthday-pill {
-  font-size: 0.75rem;
 }
 .flow-panel > .empty-state p,
 .donut-empty p,
@@ -3089,13 +2974,10 @@ legend {
     padding-right: 25px;
   }
   .login-form-wrap h2 {
-    font-size: 2rem;
+    font-size: min(2rem, 11cqi);
   }
   .login-form-wrap > p {
     font-size: 0.8125rem;
-  }
-  .birthday-pill {
-    font-size: 0.625rem;
   }
   .login-foot {
     font-size: 0.4375rem;
@@ -3564,21 +3446,6 @@ legend {
   .backup-card p {
     font-size: 0.75rem;
   }
-  .made-with-love {
-    padding: 12px 5px;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .made-with-love p {
-    font-size: 0.75rem;
-  }
-  .made-with-love p > span {
-    font-size: 0.625rem;
-  }
-  .made-with-love .text-button {
-    margin-left: 27px;
-    font-size: 0.75rem;
-  }
   .storage-banner {
     flex-wrap: wrap;
     font-size: 0.75rem;
@@ -3626,21 +3493,12 @@ legend {
     padding: 9px;
     font-size: 1.3rem;
   }
-  .gift-message {
-    padding: 0 0 4px;
-  }
-  .gift-message h3 {
-    font-size: 1.4rem;
-  }
-  .gift-message p {
-    font-size: 0.8125rem;
-  }
   .login-page {
     display: flex;
     flex-direction: column;
   }
   .login-story {
-    padding: 23px 25px 20px;
+    padding: 23px min(5vw, 25px) 20px;
     min-height: 0;
   }
   .login-story > .brand .brand-icon {
@@ -3670,7 +3528,7 @@ legend {
     letter-spacing: 1px;
   }
   .login-story-content h1 {
-    font-size: 1.7rem;
+    font-size: min(6.7vw, 1.7rem);
     line-height: 1.35;
     margin: 13px 0 10px;
     max-width: 260px;
@@ -3678,18 +3536,19 @@ legend {
   .login-story-content > p {
     font-size: 0.75rem;
     line-height: 1.7;
-    max-width: 235px;
+    max-width: min(52vw, 220px);
   }
   .login-cat {
     position: absolute;
-    right: -27px;
+    right: 0;
     bottom: 6px;
-    width: 180px;
+    width: min(42vw, 180px);
     height: 190px;
     margin: 0;
+    opacity: 0.9;
   }
   .login-cat .michi-illustration {
-    width: 160px;
+    width: min(100%, 160px);
   }
   .orbit {
     width: 150px;
@@ -3711,10 +3570,6 @@ legend {
     min-height: 0;
     padding: 21px 27px 23px;
   }
-  .birthday-pill {
-    margin: 0 0 25px;
-    font-size: 0.625rem;
-  }
   .login-form-wrap {
     max-width: 390px;
   }
@@ -3725,49 +3580,20 @@ legend {
     font-size: 0.5625rem;
   }
   .login-form-wrap h2 {
-    font-size: 1.85rem;
+    font-size: min(1.85rem, 10.5cqi);
     margin-top: 6px;
   }
   .login-form-wrap > p {
     font-size: 0.8125rem;
   }
-  .login-form-wrap form {
-    margin-top: 25px;
-    gap: 18px;
-  }
-  .login-form-wrap input {
-    min-height: 47px;
-  }
-  .login-form-wrap label {
-    font-size: 0.8125rem;
-  }
   .login-hint {
     font-size: 0.6875rem;
-  }
-  .dedication {
-    margin-top: 25px;
-    padding-top: 20px;
-  }
-  .dedication > span:first-child {
-    font-size: 0.5625rem;
-  }
-  .dedication p {
-    font-size: 0.75rem;
   }
   .local-note {
     margin-top: 24px;
     font-size: 0.625rem;
   }
   .login-story-content .desktop-br {
-    display: none;
-  }
-  .login-story-content > p {
-    max-width: 220px;
-  }
-  .login-cat {
-    opacity: 0.9;
-  }
-  .login-form-side .desktop-br {
     display: none;
   }
 }
@@ -3820,15 +3646,6 @@ legend {
   }
   .category-legend > div {
     font-size: 0.5625rem;
-  }
-  .login-cat {
-    right: -45px;
-  }
-  .login-story-content h1 {
-    font-size: 1.6rem;
-  }
-  .login-story-content > p {
-    max-width: 190px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -3910,10 +3727,6 @@ legend {
 .backup-card p,
 .reset-panel p {
   color: #8d729b;
-}
-.login-form-wrap label,
-.login-form-wrap input {
-  font-size: 0.875rem;
 }
 @media (max-width: 600px) {
   .sidebar-profile {

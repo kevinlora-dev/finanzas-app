@@ -1,6 +1,6 @@
-type MichiVariant = 'default' | 'sleep' | 'gift';
+type MichiVariant = 'default' | 'sleep' | 'wallet';
 
-/** Sandra's cream tabby and black cat, drawn together as lightweight animated SVG. */
+/** The two animated mascots of Michi Finanzas. */
 export function Michi({
   variant = 'default',
   className = '',
@@ -17,13 +17,13 @@ export function Michi({
       role="img"
       aria-label={
         sleeping
-          ? 'Los dos gatitos de Sandra descansando juntos: uno crema y otro negro'
-          : 'Los gatitos de Sandra: un atigrado crema y un gatito negro de ojos verdes'
+          ? 'Dos gatitos descansan juntos, uno crema y otro negro'
+          : `Un gatito atigrado crema y otro negro de ojos verdes sostienen ${variant === 'wallet' ? 'una billetera lila' : 'una moneda'}`
       }
     >
       <ellipse cx="150" cy="217" rx="119" ry="12" fill="#a492ba" opacity=".14" />
 
-      {/* The darker cat sits a little taller, like the cat in Sandra's photo. */}
+      {/* The darker cat sits a little taller. */}
       <g className="michi-black">
         <path
           d="M223 199c49 5 59-37 38-43-13-4-23 10-14 18"
@@ -198,25 +198,38 @@ export function Michi({
         <path d="M70 212h15m31 0h15" stroke="#c6ad8e" strokeWidth="2" strokeLinecap="round" />
       </g>
 
-      {variant === 'gift' && (
+      {variant === 'wallet' && (
         <g>
+          <path
+            d="M119 181v-7q0-6 7-7l43-8q6-1 6 5v15Z"
+            fill="#9980c7"
+            stroke="#876ab6"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+          <path d="m125 173 43-8v12h-43Z" fill="#f7e6bc" />
+          <circle cx="143" cy="166" r="13" fill="#f5d594" stroke="#c5a26d" strokeWidth="1.7" />
+          <circle cx="143" cy="166" r="9.5" fill="none" stroke="#fff0ce" strokeWidth="1.5" />
+          <path d="M143 161v10m-3-5h6" stroke="#b79258" strokeWidth="1.8" strokeLinecap="round" />
           <rect
-            x="120"
-            y="175"
-            width="62"
-            height="43"
-            rx="6"
+            x="118"
+            y="173"
+            width="66"
+            height="45"
+            rx="8"
             fill="#b7a0df"
             stroke="#967cba"
             strokeWidth="1.5"
           />
-          <rect x="116" y="169" width="70" height="12" rx="4" fill="#9980c7" />
           <path
-            d="M151 170v47m0-47c-29 0-23-20-11-14Zm0 0c29 0 23-20 11-14Z"
-            stroke="#f7e6bc"
-            strokeWidth="4.5"
+            d="M126 179h50q2 0 2 3v27q0 3-3 3h-48q-3 0-3-3v-27q0-3 2-3Z"
+            stroke="#e4d8f5"
+            strokeWidth="1.4"
+            strokeDasharray="3 3"
             fill="none"
           />
+          <path d="M185 188h-18a7 7 0 0 0 0 14h18Z" fill="#9274bf" />
+          <circle cx="168" cy="195" r="3.3" fill="#f7e6bc" />
           <path
             d="M118 183q-10-6-13 1c-2 8 7 13 16 10"
             fill="#f1e4ce"
